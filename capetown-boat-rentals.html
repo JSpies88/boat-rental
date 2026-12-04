@@ -427,6 +427,38 @@
         </div>
       </form>
     </section>
+
+<section class="section" aria-labelledby="gallery-heading">
+  <div class="section__heading">
+    <p class="eyebrow">Gallery</p>
+    <h2 id="gallery-heading">Boat Rental Photos</h2>
+  </div>
+
+  <div class="carousel" aria-roledescription="carousel">
+    <button class="carousel__button carousel__button--prev"
+            type="button"
+            aria-label="Previous photo">&#10094;</button>
+
+    <div class="carousel__viewport">
+      <div class="carousel__track">
+        <figure class="carousel__slide">
+          <img src="pictures/writing on madodge.jpg" alt="Madodge boat" loading="lazy">
+        </figure>
+        <figure class="carousel__slide">
+          <img src="pictures/Sumbird.jpeg" alt="Sunbird boat" loading="lazy">
+        </figure>
+        <figure class="carousel__slide">
+          <img src="pictures/m_tafel.jpeg" alt="Private charter boat" loading="lazy">
+        </figure>
+      </div>
+    </div>
+
+    <button class="carousel__button carousel__button--next"
+            type="button"
+            aria-label="Next photo">&#10095;</button>
+  </div>
+</section>
+    
   </main>
 
   <footer class="footer">
@@ -475,6 +507,29 @@
       });
     });
   </script>
+
+  <script>
+  const carousel = document.querySelector(".carousel");
+
+  if (carousel) {
+    const track = carousel.querySelector(".carousel__track");
+    const slides = carousel.querySelectorAll(".carousel__slide");
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      track.style.transform =
+        `translateX(-${currentSlide * 100}%)`;
+    }
+
+    carousel.querySelector(".carousel__button--prev")
+      .addEventListener("click", () => showSlide(currentSlide - 1));
+
+    carousel.querySelector(".carousel__button--next")
+      .addEventListener("click", () => showSlide(currentSlide + 1));
+  }
+</script>
+  
 </body>
 
 </html>
