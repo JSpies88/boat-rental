@@ -680,6 +680,15 @@ a { color: inherit; }
   margin: 0;
 }
 
+.carousel__slide figcaption {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+
+
 .carousel__slide img {
   display: block;
   width: 100%;
